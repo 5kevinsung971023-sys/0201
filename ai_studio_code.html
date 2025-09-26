@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人特質測驗</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        /* 自定義樣式以突出選中的按鈕 */
+        .option-button {
+            @apply block w-full text-left py-3 px-4 mb-2 rounded-lg border border-gray-300 text-gray-700
+                   hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent 
+                   transition-colors duration-200 relative; /* Added relative for potential checkmark */
+        }
+        .option-button.selected {
+            @apply bg-blue-100 border-blue-500 ring-2 ring-blue-500 font-semibold text-blue-800;
+        }
+        /* 可選：為選中的按鈕添加一個小圖標作為確認 */
+        .option-button.selected::after {
+            content: '✓'; /* Unicode checkmark */
+            @apply absolute right-4 top-1/2 -translate-y-1/2 text-blue-600 text-xl;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <div class="max-w-3xl mx-auto bg-white shadow-lg rounded-lg p-6 sm:p-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-center text-gray-800 mb-8">個人特質測驗</h1>
+            
+            <form id="quizForm">
+                <!-- Question 1 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">1. 當遇到新的環境時，你通常會：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q1" data-value="3">A. 主動結交新朋友</button>
+                        <button type="button" class="option-button" data-question="q1" data-value="2">B. 先觀察再慢慢融入</button>
+                        <button type="button" class="option-button" data-question="q1" data-value="1">C. 保持安靜，不太主動</button>
+                        <button type="button" class="option-button" data-question="q1" data-value="0">D. 感到焦慮，想快點離開</button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">2. 如果計畫被突然打亂，你會：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q2" data-value="3">A. 很快找到新的解決方式</button>
+                        <button type="button" class="option-button" data-question="q2" data-value="2">B. 需要一點時間適應</button>
+                        <button type="button" class="option-button" data-question="q2" data-value="1">C. 感到失落或沮喪</button>
+                        <button type="button" class="option-button" data-question="q2" data-value="0">D. 乾脆放棄原本的計畫</button>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">3. 當你感到壓力很大時，最常做的是：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q3" data-value="3">A. 運動或外出走走</button>
+                        <button type="button" class="option-button" data-question="q3" data-value="2">B. 和朋友傾訴</button>
+                        <button type="button" class="option-button" data-question="q3" data-value="1">C. 看劇、聽音樂轉移注意力</button>
+                        <button type="button" class="option-button" data-question="q3" data-value="0">D. 把自己關起來不想說話</button>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">4. 如果朋友和你有不同意見，你會：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q4" data-value="3">A. 嘗試理解並討論</button>
+                        <button type="button" class="option-button" data-question="q4" data-value="2">B. 直接表達自己的想法</button>
+                        <button type="button" class="option-button" data-question="q4" data-value="1">C. 為了和諧而沉默</button>
+                        <button type="button" class="option-button" data-question="q4" data-value="0">D. 感到不舒服並疏遠對方</button>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">5. 你認為自己最大的優點是：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q5" data-value="3">A. 積極樂觀</button>
+                        <button type="button" class="option-button" data-question="q5" data-value="2">B. 認真負責</button>
+                        <button type="button" class="option-button" data-question="q5" data-value="1">C. 善解人意</button>
+                        <button type="button" class="option-button" data-question="q5" data-value="0">D. 有創意</button>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">6. 當你要做一個重要決定時，你會：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q6" data-value="3">A. 迅速決定，不拖延</button>
+                        <button type="button" class="option-button" data-question="q6" data-value="2">B. 思考一陣子再決定</button>
+                        <button type="button" class="option-button" data-question="q6" data-value="1">C. 請教別人的意見</button>
+                        <button type="button" class="option-button" data-question="q6" data-value="0">D. 拖很久才下決定</button>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">7. 你喜歡的休閒活動是：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q7" data-value="3">A. 與朋友聚會或團體活動</button>
+                        <button type="button" class="option-button" data-question="q7" data-value="2">B. 閱讀、寫作、獨處的靜態活動</button>
+                        <button type="button" class="option-button" data-question="q7" data-value="1">C. 追劇、玩遊戲、聽音樂</button>
+                        <button type="button" class="option-button" data-question="q7" data-value="0">D. 嘗試新鮮刺激的挑戰</button>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">8. 如果同學或同事遇到困難，你會：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q8" data-value="3">A. 主動幫助並給予鼓勵</button>
+                        <button type="button" class="option-button" data-question="q8" data-value="2">B. 提出建議，但讓對方自己解決</button>
+                        <button type="button" class="option-button" data-question="q8" data-value="1">C. 默默支持，陪伴在旁邊</button>
+                        <button type="button" class="option-button" data-question="q8" data-value="0">D. 不太會主動插手</button>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">9. 當你完成一件事情時，最期待的是：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q9" data-value="3">A. 別人的掌聲與認同</button>
+                        <button type="button" class="option-button" data-question="q9" data-value="2">B. 確保自己做到最好</button>
+                        <button type="button" class="option-button" data-question="q9" data-value="1">C. 對方或團體感到滿意</button>
+                        <button type="button" class="option-button" data-question="q9" data-value="0">D. 自己覺得快樂就好</button>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="mb-8 p-4 border border-gray-200 rounded-lg shadow-sm">
+                    <p class="text-lg font-semibold text-gray-700 mb-4">10. 在團體合作中，你通常：</p>
+                    <div class="space-y-3">
+                        <button type="button" class="option-button" data-question="q10" data-value="3">A. 擔任領導，推動大家前進</button>
+                        <button type="button" class="option-button" data-question="q10" data-value="2">B. 擔任輔助角色，協調大家</button>
+                        <button type="button" class="option-button" data-question="q10" data-value="1">C. 順從團體安排，不多表達</button>
+                        <button type="button" class="option-button" data-question="q10" data-value="0">D. 想按照自己的想法行動</button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 text-lg">
+                    查看結果
+                </button>
+            </form>
+
+            <div id="results" class="mt-12 p-6 bg-blue-50 rounded-lg hidden">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4 text-center">您的測驗結果</h2>
+                <p class="text-xl text-center text-gray-800 mb-4">總分：<span id="score" class="font-bold text-blue-600">0</span> 分</p>
+                <div id="resultType" class="text-center">
+                    <!-- Result will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizForm = document.getElementById('quizForm');
+            const resultsDiv = document.getElementById('results');
+            const scoreSpan = document.getElementById('score');
+            const resultTypeDiv = document.getElementById('resultType');
+            let selectedAnswers = {}; 
+
+            quizForm.querySelectorAll('.option-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const question = button.dataset.question; 
+                    const value = parseInt(button.dataset.value); 
+
+                    // 移除同一問題所有選項的 'selected' 樣式
+                    quizForm.querySelectorAll(`.option-button[data-question="${question}"]`).forEach(btn => {
+                        btn.classList.remove('selected');
+                    });
+
+                    // 為當前點擊的按鈕添加 'selected' 樣式 (這就是「點擊做確認」的視覺反饋)
+                    button.classList.add('selected');
+                    selectedAnswers[question] = value; 
+                });
+            });
+
+            quizForm.addEventListener('submit', (event) => {
+                event.preventDefault(); 
+
+                const numQuestions = 10;
+                if (Object.keys(selectedAnswers).length !== numQuestions) {
+                    alert('請回答所有問題才能查看結果！');
+                    return;
+                }
+
+                let totalScore = 0;
+                for (const question in selectedAnswers) {
+                    totalScore += selectedAnswers[question]; 
+                }
+
+                scoreSpan.textContent = totalScore; 
+                resultsDiv.classList.remove('hidden'); 
+
+                let resultText = '';
+                if (totalScore >= 24 && totalScore <= 30) {
+                    resultText = '<p class="text-2xl font-bold text-blue-700">外向領導型</p><p class="text-gray-700 mt-2">你積極樂觀，擅長帶動氣氛，常常成為團體的核心人物。</p>';
+                } else if (totalScore >= 16 && totalScore <= 23) {
+                    resultText = '<p class="text-2xl font-bold text-green-700">穩重務實型</p><p class="text-gray-700 mt-2">你理性負責，做事謹慎，適合規劃、執行與管理工作。</p>';
+                } else if (totalScore >= 8 && totalScore <= 15) {
+                    resultText = '<p class="text-2xl font-bold text-purple-700">溫暖支持型</p><p class="text-gray-700 mt-2">你善於傾聽，重視人際和諧，是朋友心中可靠的支持者。</p>';
+                } else if (totalScore >= 0 && totalScore <= 7) {
+                    resultText = '<p class="text-2xl font-bold text-yellow-700">自由創意型</p><p class="text-gray-700 mt-2">你追求獨特與新鮮，富有想像力，適合探索與創造。</p>';
+                }
+                resultTypeDiv.innerHTML = resultText; 
+
+                resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
